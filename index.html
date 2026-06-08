@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dil Se Dil Tak... ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: radial-gradient(circle at center, #1a0813 0%, #0a0307 100%);
+            color: #fff0f3;
+            font-family: 'Montserrat', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+        .bg-heart {
+            position: absolute; color: rgba(255, 71, 87, 0.15);
+            pointer-events: none; animation: floatUp 6s linear infinite; z-index: 1;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(105vh) scale(0.5); opacity: 0; }
+            50% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+        }
+        .card {
+            background: rgba(26, 8, 19, 0.65);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 71, 87, 0.2);
+            padding: 35px 25px;
+            border-radius: 24px;
+            width: 90%;
+            max-width: 440px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+            z-index: 10;
+        }
+        h1 { font-family: 'Great Vibes', cursive; font-size: 3.5rem; color: #ff4757; text-shadow: 0 0 15px rgba(255, 71, 87, 0.4); margin-bottom: 10px; }
+        p { font-size: 0.95rem; line-height: 1.6; color: #f1f2f6; opacity: 0.9; }
+        .form-group { margin-bottom: 20px; text-align: left; }
+        label { display: block; font-size: 0.8rem; letter-spacing: 2px; color: #ff7675; margin-bottom: 8px; font-weight: 600; text-transform: uppercase; }
+        input[type="text"], textarea {
+            width: 100%; padding: 12px 15px; border-radius: 12px; border: 1px solid rgba(255, 71, 87, 0.3);
+            background: rgba(10, 3, 7, 0.8); color: white; font-size: 1rem;
+        }
+        .btn {
+            background: linear-gradient(135deg, #ff4757, #ff6b81); color: white; border: none;
+            padding: 14px; font-size: 1rem; font-weight: 600; border-radius: 12px; cursor: pointer; width: 100%;
+        }
+        .result-box { margin-top: 20px; background: rgba(0, 0, 0, 0.5); padding: 15px; border-radius: 12px; border: 1px solid #2ed573; display: none; }
+        .result-link { color: #2ed573; font-weight: bold; font-size: 0.85rem; word-break: break-all; margin-top: 8px; display: block; user-select: all; }
+        .main-heart { font-size: 65px; color: #ff4757; animation: pulse 1.2s infinite alternate; margin-bottom: 15px; }
+        @keyframes pulse { to { transform: scale(1.15); } }
+        .gf-photo { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; border: 4px solid #ff4757; margin: 0 auto 20px auto; display: none; }
+        .love-message { font-family: 'Great Vibes', cursive; font-size: 2.3rem; color: #ffeaa7; line-height: 1.4; margin-top: 25px; white-space: pre-line; text-align: center; }
+        .shayari-box { font-style: italic; color: #ff7675; font-size: 1.1rem; margin-bottom: 15px; line-height: 1.6; }
+    </style>
+</head>
+<body>
+
+    <div id="heartsBg"></div>
+
+    <div class="card">
+        <div id="generatorLayout">
+            <h1>Dil Ka Paigham</h1>
+            <p style="margin-bottom: 25px; color: #b2bec3;">Masooma ke liye secure link banayein.</p>
+            
+            <div class="form-group">
+                <label>Apna Naam</label>
+                <input type="text" id="senderName" value="Rizo">
+            </div>
+            
+            <div class="form-group">
+                <label>Uska Naam</label>
+                <input type="text" id="receiverName" value="Masooma">
+            </div>
+
+            <div class="form-group">
+                <label>Photo Ka Online URL/Link</label>
+                <input type="text" id="photoUrlInput" placeholder="https://example.com/photo.jpg">
+                <small style="color: #b2bec3; font-size: 0.75rem; display:block; margin-top:5px;">Kisi bhi image hosting site se direct link copy karke yahan dalein.</small>
+            </div>
+
+            <button class="btn" id="genBtn" onclick="buildLoveLink()">MAGIC LINK BANAYEIN ✨</button>
+
+            <div class="result-box" id="outputContainer">
+                <span style="color: #2ed573; font-size: 0.9rem; font-weight: 600;">🎉 Link Tayyar Hai! Isko copy karke send karein:</span>
+                <span class="result-link" id="finalUrl"></span>
+            </div>
+        </div>
+
+        <div id="specialGfLayout" style="display: none;">
+            <div class="main-heart">❤️</div>
+            <img id="viewPhoto" class="gf-photo" src="" alt="Masooma">
+            <h1 id="viewTitle">Hey Beautiful!</h1>
+            <p id="viewSubtitle" style="color: #ff7675; font-size: 0.85rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 20px;"></p>
+            
+            <div class="shayari-box">
+                "Tu mile ya na mile ye to muqaddar ki baat hai,<br>
+                Par sukoon bohot milta hai tujhe apna soch kar..." ✨
+            </div>
+            
+            <div class="love-message" id="viewMessage"></div>
+        </div>
+    </div>
+
+    <script>
+        // Background Hearts
+        const bgContainer = document.getElementById('heartsBg');
+        for (let i = 0; i < 15; i++) {
+            const heart = document.createElement('div');
+            heart.className = 'bg-heart';
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 15 + 10) + 'px';
+            heart.style.animationDuration = (Math.random() * 4 + 4) + 's';
+            bgContainer.appendChild(heart);
+        }
+
+        function buildLoveLink() {
+            const byName = encodeURIComponent(document.getElementById('senderName').value.trim());
+            const toName = encodeURIComponent(document.getElementById('receiverName').value.trim());
+            const imgUrl = encodeURIComponent(document.getElementById('photoUrlInput').value.trim());
+            
+            // Fixes 404 router issues on web-io.page.gd
+            const currentBase = window.location.origin + window.location.pathname;
+            let finalGeneratedLink = `${currentBase}?to=${toName}&by=${byName}`;
+
+            if(imgUrl) {
+                finalGeneratedLink += `&img=${imgUrl}`;
+            }
+
+            document.getElementById('finalUrl').innerText = finalGeneratedLink;
+            document.getElementById('outputContainer').style.display = 'block';
+        }
+
+        // URL Parameters Extraction on Load
+        const queryParams = new URLSearchParams(window.location.search);
+        const toVal = queryParams.get('to');
+        const byVal = queryParams.get('by');
+        const imgVal = queryParams.get('img');
+
+        if(toVal) {
+            document.getElementById('generatorLayout').style.display = 'none';
+            document.getElementById('specialGfLayout').style.display = 'block';
+
+            document.getElementById('viewTitle').innerText = `Hey ${toVal}! ✨`;
+            document.getElementById('viewSubtitle').innerText = `A Special Message from ${byVal}`;
+            
+            // Auto-injected heavy romantic paragraphs
+            document.getElementById('viewMessage').innerHTML = `Masooma, tum meri zindagi ka wo haseen tohfa ho jise main kabhi khona nahi chahta. Jab se tum meri zindagi mein aayi ho, har ek lamha behad khoobsurat aur baiman ban gaya hai.\n\nMeri har dua, har khwaish, aur har muskurahat sirf tum se shuru hokar tum par hi khatam hoti hai. Tumhara sath hona hi mere liye sab kuch hai.\n\nKya tum hamesha ke liye meri ban kar mera sath nibhaogi? ❤️`;
+
+            if(imgVal) {
+                const imgElement = document.getElementById('viewPhoto');
+                imgElement.src = decodeURIComponent(imgVal);
+                imgElement.style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>
